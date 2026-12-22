@@ -322,9 +322,19 @@ textarea {
   background-size: 25% 25%;
 }
 
+[data-board='violet'] .cg-wrap cg-board {
+  background-image: url('/boards/violet.svg');
+}
+
 cg-board square.last-move,
 cg-board square.selected {
   background-color: rgb(255 255 51 / 0.42);
+}
+
+/* Yellow turns muddy on violet, so its highlight is green. */
+[data-board='violet'] cg-board square.last-move,
+[data-board='violet'] cg-board square.selected {
+  background-color: rgb(140 200 60 / 0.5);
 }
 
 cg-board square.move-dest {

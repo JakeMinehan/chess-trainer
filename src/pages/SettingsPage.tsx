@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/Icon'
 import { isInstalled, useInstallPrompt } from '../lib/install'
-import { BOARD_THEMES, PIECE_SETS, SOUND_SETS, setPref, usePrefs } from '../lib/prefs'
+import { type BoardTheme, BOARD_THEMES, PIECE_SETS, SOUND_SETS, setPref, usePrefs } from '../lib/prefs'
 import { preview } from '../lib/sound'
 import { toast } from '../lib/toast'
 import { checkForUpdate, reloadToUpdate, useUpdateReady } from '../lib/update'
@@ -14,6 +14,16 @@ function timeAgo(ms: number): string {
   if (days === 1) return 'yesterday'
   return `${days} days ago`
 }
+
+const tileUrl = (t: BoardTheme) => `url("${import.meta.env.BASE_URL}${t.tile}")`
+
+/** A 4×4 piece of the board. */
+const boardBackground = (t: BoardTheme) =>
+  `${t.tile ? tileUrl(t) : `repeating-conic-gradient(${t.dark} 0 25%, ${t.light} 0 50%)`} 0 0 / 50% 50%`
+
+/** A single light or dark square (the top half of the 2×2 tile). */
+const squareBackground = (t: BoardTheme, shade: 'light' | 'dark') =>
+  t.tile ? `${tileUrl(t)} ${shade === 'light' ? '0' : '100%'} 0 / 200% 200%` : t[shade]
 
 /** Board colours and piece sets, each shown as a small preview. */
 function BoardLook() {
@@ -35,7 +45,7 @@ function BoardLook() {
           >
             <span
               className="swatch-board"
-              style={{ background: `repeating-conic-gradient(${t.dark} 0 25%, ${t.light} 0 50%) 0 0 / 50% 50%` }}
+              style={{ background: boardBackground(t) }}
             />
             {t.label}
           </button>
@@ -52,8 +62,8 @@ function BoardLook() {
             onClick={() => setPref('pieces', p.id)}
           >
             <span className="piece-preview">
-              <img src={piece(p.id, 'wN')} alt="" style={{ background: theme.light }} />
-              <img src={piece(p.id, 'bQ')} alt="" style={{ background: theme.dark }} />
+              <img src={piece(p.id, 'wN')} alt="" style={{ background: squareBackground(theme, 'light') }} />
+              <img src={piece(p.id, 'bQ')} alt="" style={{ background: squareBackground(theme, 'dark') }} />
             </span>
             {p.label}
           </button>

@@ -71,3 +71,15 @@
 [data-pieces='cburnett'] .cg-wrap piece.rook.black { background-image: url('/pieces/cburnett/bR.svg'); }
 [data-pieces='cburnett'] .cg-wrap piece.queen.black { background-image: url('/pieces/cburnett/bQ.svg'); }
 [data-pieces='cburnett'] .cg-wrap piece.king.black { background-image: url('/pieces/cburnett/bK.svg'); }
+[data-pieces='stone'] .cg-wrap piece.pawn.white { background-image: url('/pieces/stone/wP.svg'); }
+[data-pieces='stone'] .cg-wrap piece.knight.white { background-image: url('/pieces/stone/wN.svg'); }
+[data-pieces='stone'] .cg-wrap piece.bishop.white { background-image: url('/pieces/stone/wB.svg'); }
+[data-pieces='stone'] .cg-wrap piece.rook.white { background-image: url('/pieces/stone/wR.svg'); }
+[data-pieces='stone'] .cg-wrap piece.queen.white { background-image: url('/pieces/stone/wQ.svg'); }
+[data-pieces='stone'] .cg-wrap piece.king.white { background-image: url('/pieces/stone/wK.svg'); }
+[data-pieces='stone'] .cg-wrap piece.pawn.black { background-image: url('/pieces/stone/bP.svg'); }
+[data-pieces='stone'] .cg-wrap piece.knight.black { background-image: url('/pieces/stone/bN.svg'); }
+[data-pieces='stone'] .cg-wrap piece.bishop.black { background-image: url('/pieces/stone/bB.svg'); }
+[data-pieces='stone'] .cg-wrap piece.rook.black { background-image: url('/pieces/stone/bR.svg'); }
+[data-pieces='stone'] .cg-wrap piece.queen.black { background-image: url('/pieces/stone/bQ.svg'); }
+[data-pieces='stone'] .cg-wrap piece.king.black { background-image: url('/pieces/stone/bK.svg'); }

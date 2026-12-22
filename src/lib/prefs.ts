@@ -1,10 +1,20 @@
 import { useSyncExternalStore } from 'react'
 
-export const BOARD_THEMES = [
+export interface BoardTheme {
+  id: string
+  label: string
+  light: string
+  dark: string
+  /** Drawn squares: a 2×2 tile in public/ with a light square top left. Also needs a rule in styles.css. */
+  tile?: string
+}
+
+export const BOARD_THEMES: readonly BoardTheme[] = [
   { id: 'green', label: 'Green', light: '#ebecd0', dark: '#739552' },
   { id: 'brown', label: 'Brown', light: '#f0d9b5', dark: '#b58863' },
   { id: 'blue', label: 'Blue', light: '#dee3e6', dark: '#8ca2ad' },
-] as const
+  { id: 'violet', label: 'Violet', light: '#d6e2f9', dark: '#7768e8', tile: 'boards/violet.svg' },
+]
 
 export const PIECE_SETS = [
   { id: 'staunty', label: 'Staunty' },
@@ -13,6 +23,7 @@ export const PIECE_SETS = [
   { id: 'california', label: 'California' },
   { id: 'maestro', label: 'Maestro' },
   { id: 'cburnett', label: 'Classic' },
+  { id: 'stone', label: 'Stone' },
 ] as const
 
 export const SOUND_SETS = [
@@ -52,6 +63,7 @@ function apply() {
   const root = document.documentElement
   root.style.setProperty('--sq-light', theme.light)
   root.style.setProperty('--sq-dark', theme.dark)
+  root.dataset.board = theme.id
   root.dataset.pieces = PIECE_SETS.some((p) => p.id === prefs.pieces) ? prefs.pieces : defaults.pieces
 }
 
